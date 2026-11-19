@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>¿Quién lo propone? En directo</title>
 <meta name="description" content="Juego en directo: ¿qué partido propone cada medida económica? Programas de PP, PSOE, VOX y Frente Amplio para el 29-N.">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://iueabmzpvxrptcoqyirp.supabase.co wss://iueabmzpvxrptcoqyirp.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<script src="supabase.min.js"></script>
 <script>
 /* Configuración de Supabase: pega aquí la URL del proyecto y la clave pública (anon / publishable). */
 const SUPA_URL = "https://iueabmzpvxrptcoqyirp.supabase.co";
@@ -87,7 +89,7 @@ const SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsI
   };
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="qrcode.min.js"></script>
 <style>
 /* Layout: one centred stage; the teacher's screen is projected, players see big answer tiles on their phones */
 :root{
@@ -131,6 +133,7 @@ input{font:inherit;font-size:1.4rem;padding:12px 14px;border-radius:10px;border:
 .qr{background:#fff;padding:10px;border-radius:12px;line-height:0}
 .url{font-weight:700;overflow-wrap:anywhere}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+button.chip{font:inherit;color:var(--ink);cursor:pointer}button.chip:hover{border-color:var(--ko)}
 .chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;animation:pop .25s ease-out}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.chip{animation:none}.fill{transition:none!important}}
@@ -179,7 +182,7 @@ footer a{color:inherit}
     <div class="row" id="hdr"></div>
   </header>
   <div id="app"></div>
-  <footer>Citas literales de los programas electorales oficiales para las elecciones generales del 29/11/2026. Tras cada pregunta se indica el documento y la página. <a href="#profe">Acceso docente</a></footer>
+  <footer>Actividad didáctica de Economía. Citas literales de los programas electorales oficiales para las elecciones generales del 29/11/2026, con el mismo número de preguntas aproximado por partido; no pretende orientar el voto ni valorar ninguna propuesta. Tras cada pregunta se indica el documento y la página. · <a href="privacidad.html">Privacidad</a> · <a href="#profe">Acceso docente</a></footer>
 </main>
 <script>
 const Q = [{"q": "Implantaremos la Tasa Zucman, consistente en un impuesto estatal, permanente y finalista del 3 % anual sobre el patrimonio neto individual que supere los 50 millones de euros.", "frag": false, "a": "Frente Amplio", "area": "Impuestos", "sec": "3.2 Más contribución de los grandes patrimonios", "page": 50, "doc": "«Un programa como una casa. Un programa para recuperar el derecho al futuro» (Frente Amplio)", "url": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf"}, {"q": "Reduciremos el IRPF de los trabajadores y autónomos de 18 a 35 años durante los cuatro primeros años en que paguen IRPF.", "frag": false, "a": "PP", "area": "Impuestos", "sec": "4.4, medida 179", "page": 60, "doc": "«Reconstrucción Nacional. El programa del cambio necesario para España» (PP, 10/11/2026)", "url": "https://www.pp.es/wp-content/uploads/2026/11/LA-RECONSTRUCCION-NACIONAL.pdf"}, {"q": "Tipo 0% de IVA para la compra de tu primera vivienda habitual -de nueva construcción- y bonificación 100% del ITP para la compra de tu primera vivienda habitual -de segunda mano-.", "frag": false, "a": "VOX", "area": "Vivienda", "sec": "Vivienda, medida 34", "page": 24, "doc": "«Es sentido común. Programa electoral 29 de noviembre de 2026» (VOX)", "url": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf"}, {"q": "Movilizar suelo para construir vivienda fijando un impuesto sobre los solares residenciales ociosos.", "frag": false, "a": "PSOE", "area": "Vivienda", "sec": "Vivienda – Construcción y rehabilitación, compromiso 53", "page": 31, "doc": "«La fuerza de seguir avanzando. Programa Elecciones Generales 29 noviembre 2026» (PSOE)", "url": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf"}, {"q": "Las peluquerías y los servicios veterinarios pasarán del tipo general al reducido, los pañales del reducido al superreducido y los productos sin gluten tendrán IVA cero para compensar su mayor precio.", "frag": false, "a": "Frente Amplio", "area": "Precios", "sec": "3.4 Un IVA más justo", "page": 52, "doc": "«Un programa como una casa. Un programa para recuperar el derecho al futuro» (Frente Amplio)", "url": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf"}, {"q": "Las empresas que mantengan sus plantillas más estables que la media de su sector cotizarán menos por desempleo.", "frag": false, "a": "PP", "area": "Trabajo", "sec": "4.3, medida 174", "page": 59, "doc": "«Reconstrucción Nacional. El programa del cambio necesario para España» (PP, 10/11/2026)", "url": "https://www.pp.es/wp-content/uploads/2026/11/LA-RECONSTRUCCION-NACIONAL.pdf"}, {"q": "Fiscalidad mínima y diferenciada en las zonas en riesgo de despoblación.", "frag": false, "a": "VOX", "area": "Impuestos", "sec": "Economía, industria y energía, medida 6", "page": 10, "doc": "«Es sentido común. Programa electoral 29 de noviembre de 2026» (VOX)", "url": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf"}, {"q": "Mantener intactos los dos primeros tramos (19% hasta 6.000€ y 21% hasta 50.000 €) y elevar los tipos a partir de ahí, llegando progresivamente a un tipo máximo del 35% para rentas del capital superiores a 300.000€.", "frag": false, "a": "PSOE", "area": "Impuestos", "sec": "Fiscalidad justa, compromiso 130", "page": 49, "doc": "«La fuerza de seguir avanzando. Programa Elecciones Generales 29 noviembre 2026» (PSOE)", "url": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf"}, {"q": "Crearemos un escudo hipotecario de protección que otorgará una deducción en el IRPF en forma de impuesto negativo de hasta 300 € al mes para familias con ingresos inferiores a 3 IPREM (21.600 €/año) cuya cuota hipotecaria absorba más del 40 % de sus ingresos netos.", "frag": false, "a": "Frente Amplio", "area": "Vivienda", "sec": "1.3 Bajar el precio de alquileres e hipotecas", "page": 18, "doc": "«Un programa como una casa. Un programa para recuperar el derecho al futuro» (Frente Amplio)", "url": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf"}, {"q": "Mientras persista la actual crisis de inflación y de poder adquisitivo, aplicaremos un IVA del 0% a los alimentos básicos, incluidos la carne, el pescado y las conservas.", "frag": false, "a": "PP", "area": "Precios", "sec": "4.4, medida 180", "page": 61, "doc": "«Reconstrucción Nacional. El programa del cambio necesario para España» (PP, 10/11/2026)", "url": "https://www.pp.es/wp-content/uploads/2026/11/LA-RECONSTRUCCION-NACIONAL.pdf"}, {"q": "Para compensar la bajada masiva de impuestos, se recortarán todos los gastos superfluos de la Administración hasta el mínimo imprescindible.", "frag": false, "a": "VOX", "area": "Gasto público", "sec": "Desregulación, medida 43", "page": 29, "doc": "«Es sentido común. Programa electoral 29 de noviembre de 2026» (VOX)", "url": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf"}, {"q": "Elevar del 20% al 30 % la pensión de orfandad, sin el límite del 100 % en supuestos de vulnerabilidad", "frag": true, "a": "PSOE", "area": "Pensiones", "sec": "Pensiones, compromiso 106", "page": 42, "doc": "«La fuerza de seguir avanzando. Programa Elecciones Generales 29 noviembre 2026» (PSOE)", "url": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf"}, {"q": "Reduciremos la jornada laboral limitando el tiempo de trabajo efectivo de forma progresiva hasta las 32 horas semanales.", "frag": false, "a": "Frente Amplio", "area": "Trabajo", "sec": "4.1 Salarios que deben crecer, más tiempo para la vida", "page": 61, "doc": "«Un programa como una casa. Un programa para recuperar el derecho al futuro» (Frente Amplio)", "url": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf"}, {"q": "Los jóvenes menores de 40 años podrán aportar hasta 2.000 euros al año a una cuenta de ahorro para la compra de su primera vivienda, con una deducción fiscal del 20% de lo aportado.", "frag": false, "a": "PP", "area": "Vivienda", "sec": "4.1, medida 155 «Hucha Hogar Joven»", "page": 55, "doc": "«Reconstrucción Nacional. El programa del cambio necesario para España» (PP, 10/11/2026)", "url": "https://www.pp.es/wp-content/uploads/2026/11/LA-RECONSTRUCCION-NACIONAL.pdf"}, {"q": "Reducción del tipo aplicable del IRPF para cada contribuyente o familia en función del número de hijos.", "frag": false, "a": "VOX", "area": "Impuestos", "sec": "Economía, industria y energía, medida 2", "page": 9, "doc": "«Es sentido común. Programa electoral 29 de noviembre de 2026» (VOX)", "url": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf"}, {"q": "Presentar a la Comisión Europea, en la primavera de 2027, un nuevo Plan Fiscal y Estructural de Medio Plazo para toda la legislatura.", "frag": false, "a": "PSOE", "area": "Gasto público", "sec": "Senda y responsabilidad fiscal, compromiso 125", "page": 48, "doc": "«La fuerza de seguir avanzando. Programa Elecciones Generales 29 noviembre 2026» (PSOE)", "url": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf"}, {"q": "Limitaremos las herencias de los ultrarricos a un máximo de 10 millones de euros por heredero.", "frag": false, "a": "Frente Amplio", "area": "Impuestos", "sec": "3.2 Más contribución de los grandes patrimonios", "page": 51, "doc": "«Un programa como una casa. Un programa para recuperar el derecho al futuro» (Frente Amplio)", "url": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf"}, {"q": "Revisaremos todas las participaciones empresariales del Estado y venderemos aquellas que no respondan a un interés público o estratégico acreditado.", "frag": false, "a": "PP", "area": "Empresa", "sec": "1.1, medida 3", "page": 13, "doc": "«Reconstrucción Nacional. El programa del cambio necesario para España» (PP, 10/11/2026)", "url": "https://www.pp.es/wp-content/uploads/2026/11/LA-RECONSTRUCCION-NACIONAL.pdf"}, {"q": "Fin del tope regulatorio a la inversión en redes eléctricas.", "frag": false, "a": "VOX", "area": "Energía", "sec": "Economía, industria y energía, medida 8", "page": 11, "doc": "«Es sentido común. Programa electoral 29 de noviembre de 2026» (VOX)", "url": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf"}, {"q": "Desplegar el Programa TUCASA y ampliar su dotación en caso de que se agoten los 10.000 millones de euros de la línea de préstamos de hasta 50 mil euros sin intereses para adquisición de una primera vivienda.", "frag": false, "a": "PSOE", "area": "Vivienda", "sec": "Vivienda – Ayudas a inquilinos y pequeños propietarios, compromiso 67", "page": 32, "doc": "«La fuerza de seguir avanzando. Programa Elecciones Generales 29 noviembre 2026» (PSOE)", "url": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf"}, {"q": "Elevaremos el porcentaje de la prestación contributiva por desempleo del 70 % al 80 % de la base reguladora durante los primeros seis meses (y 70 % el resto) y subiremos un 25 % los topes máximos.", "frag": false, "a": "Frente Amplio", "area": "Prestaciones", "sec": "4.1 Salarios que deben crecer, más tiempo para la vida", "page": 59, "doc": "«Un programa como una casa. Un programa para recuperar el derecho al futuro» (Frente Amplio)", "url": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf"}, {"q": "Deflactaremos la tarifa y actualizaremos los principales parámetros del impuesto para impedir que la inflación vuelva a utilizarse como una subida encubierta de impuestos.", "frag": false, "a": "PP", "area": "Impuestos", "sec": "4.4, medida 178", "page": 60, "doc": "«Reconstrucción Nacional. El programa del cambio necesario para España» (PP, 10/11/2026)", "url": "https://www.pp.es/wp-content/uploads/2026/11/LA-RECONSTRUCCION-NACIONAL.pdf"}, {"q": "Rebaja general del Impuesto General Indirecto Canario y supresión del Arbitrio sobre Importaciones y Entregas de Mercancías en las Islas Canarias.", "frag": false, "a": "VOX", "area": "Impuestos", "sec": "Economía, industria y energía, medida 4", "page": 10, "doc": "«Es sentido común. Programa electoral 29 de noviembre de 2026» (VOX)", "url": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf"}, {"q": "Aumentar la tributación de las empresas cotizadas cuya ratio entre la retribución total de su ejecutivo principal y la mediana de su plantilla supere 100 a 1, con un tramo superior a partir de 200 a 1.", "frag": false, "a": "PSOE", "area": "Impuestos", "sec": "Fiscalidad justa, compromiso 133 «Ley de Salarios Justos»", "page": 49, "doc": "«La fuerza de seguir avanzando. Programa Elecciones Generales 29 noviembre 2026» (PSOE)", "url": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf"}, {"q": "Ampliaremos el número de tramos del IRPF a partir de 120.000 euros anuales y elevaremos progresivamente los tipos marginales hasta alcanzar el 52 % para rentas a partir de 300.000 euros.", "frag": false, "a": "Frente Amplio", "area": "Impuestos", "sec": "3.3 Que las rentas del capital tributen como las del trabajo", "page": 51, "doc": "«Un programa como una casa. Un programa para recuperar el derecho al futuro» (Frente Amplio)", "url": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf"}, {"q": "lo que una empresa invierta en maquinaria, equipos, digitalización, inteligencia artificial, ciberseguridad, software o patentes podrá descontarse entero el mismo año.", "frag": true, "a": "PP", "area": "Empresa", "sec": "4.4, medida 181", "page": 61, "doc": "«Reconstrucción Nacional. El programa del cambio necesario para España» (PP, 10/11/2026)", "url": "https://www.pp.es/wp-content/uploads/2026/11/LA-RECONSTRUCCION-NACIONAL.pdf"}, {"q": "Fiscalidad agravada y disuasoria para compradores no comunitarios y operaciones especulativas de fondos o sociedades.", "frag": false, "a": "VOX", "area": "Vivienda", "sec": "Vivienda, medida 35", "page": 25, "doc": "«Es sentido común. Programa electoral 29 de noviembre de 2026» (VOX)", "url": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf"}, {"q": "cuando la jornada pactada, incluidas las horas complementarias, supere el 80 % de la jornada ordinaria, el contrato se considere celebrado a jornada completa.", "frag": true, "a": "PSOE", "area": "Trabajo", "sec": "Trabajo digno, compromiso 123", "page": 44, "doc": "«La fuerza de seguir avanzando. Programa Elecciones Generales 29 noviembre 2026» (PSOE)", "url": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf"}, {"q": "Las Comunidades Autónomas seguirán decidiendo con libertad sobre sus impuestos propios y cedidos, dentro de sus competencias, y podrán bajarlos cuanto quieran.", "frag": false, "a": "PP", "area": "Impuestos", "sec": "4.4, medida 185", "page": 61, "doc": "«Reconstrucción Nacional. El programa del cambio necesario para España» (PP, 10/11/2026)", "url": "https://www.pp.es/wp-content/uploads/2026/11/LA-RECONSTRUCCION-NACIONAL.pdf"}, {"q": "Disponer más de 25.000 millones de euros, a través del ICO, para avales, préstamos y financiación para vivienda asequible.", "frag": false, "a": "PSOE", "area": "Vivienda", "sec": "Vivienda – Construcción y rehabilitación, compromiso 55", "page": 31, "doc": "«La fuerza de seguir avanzando. Programa Elecciones Generales 29 noviembre 2026» (PSOE)", "url": "https://www.psoe.es/media-content/2026/11/PROGRAMAPSOE29N26.pdf"}];
@@ -193,7 +196,9 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const cleanNick = s => String(s || "").replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, "").trim().slice(0, 16);
 const tiles = (cls, extra = () => "") => `<div class="tiles">${P.map((p,k)=>`<button class="tile t${k} ${cls}" data-k="${k}" ${extra(k)}><b>${L[k]}</b>${p}</button>`).join("")}</div>`;
 const points = (ms, streak) => Math.round(1000 * (1 - Math.min(ms, T*1000) / (T*1000) / 2)) + Math.min(500, Math.max(0, streak - 1) * 100);
-const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+const store = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} }, del(k) { try { sessionStorage.removeItem(k); } catch {} } };
+/* Apodo: nada de correos, teléfonos ni enlaces */
+const nickProblem = n => /@/.test(n) ? "No pongas correos electrónicos." : /\d{5,}/.test(n) ? "No pongas números de teléfono ni documentos." : /https?:|www\./i.test(n) ? "No pongas enlaces." : "";
 const baseUrl = () => location.href.split("#")[0].split("?")[0];
 const hasPeer = () => typeof window.Peer === "function";
 function clientId() {
@@ -212,7 +217,7 @@ function home(msg) {
     <section class="card stack">
       <span class="label">Jugar</span>
       <h1>Introduce el PIN de la partida</h1>
-      <p class="muted">Lo verás en la pantalla de clase. No necesitas cuenta: solo el PIN y un apodo.</p>
+      <p class="muted">Lo verás en la pantalla de clase. No necesitas cuenta: solo el PIN y un apodo inventado. No se guarda nada. <a href="privacidad.html">Más información</a></p>
       <form id="pinf" class="stack pinbox" autocomplete="off">
         <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="PIN" aria-label="PIN de la partida" value="${pinQ}" ${net ? "" : "disabled"}>
         <button class="btn" ${net ? "" : "disabled"}>Entrar</button>
@@ -237,8 +242,9 @@ function home(msg) {
 window.addEventListener("hashchange", () => { if (!H && !J && app.dataset.view === "home") home(); });
 
 /* =====================================================================
-   TEACHER (HOST). This browser is the server: players connect to it
-   directly (WebRTC via PeerJS) and it sends each one their own state.
+   TEACHER (HOST). This browser runs the game: players reach it through a
+   Supabase Realtime channel and it sends each one their own state.
+   Nothing is stored on any server; everything lives in this tab's memory.
    ===================================================================== */
 function createGame(tries) {
   clearTimers();
@@ -272,6 +278,8 @@ function onPlayerMsg(conn, d) {
   if (d.t === "hello") {
     const nick = cleanNick(d.nick), id = String(d.id || "").slice(0, 40);
     if (!nick || !id) return;
+    if (nickProblem(nick)) { try { conn.send({ t: "state", ph: "kicked", why: nickProblem(nick) }); } catch {} return; }
+    if (H.ph !== "lobby" && !H.players.has(id)) { try { conn.send({ t: "state", ph: "closed" }); } catch {} return; }
     conn.pid = id; H.conns.add(conn);
     let pl = H.players.get(id);
     if (!pl) { pl = { nick, score: 0, streak: 0, ans: {}, last: null }; H.players.set(id, pl); }
@@ -285,6 +293,11 @@ function onPlayerMsg(conn, d) {
     const on = onlineIds();
     if (on.length && on.every(k => H.q in H.players.get(k).ans)) endQuestion(); else paintHost();
   }
+}
+function kick(id) {
+  if (!H) return;
+  H.conns.forEach(c => { if (c.pid === id) { try { c.send({ t: "state", ph: "kicked" }); } catch {} c.pid = null; H.conns.delete(c); } });
+  H.players.delete(id); paintHost();
 }
 function onlineIds() {
   if (!H) return [];
@@ -342,7 +355,7 @@ function paintHost(full) {
   const on = onlineIds();
   if (H.ph === "lobby") {
     const join = baseUrl() + "?pin=" + H.pin;
-    const names = on.map(k => `<span class="chip">${esc(H.players.get(k).nick)}</span>`).join("");
+    const names = on.map(k => `<button class="chip" data-id="${esc(k)}" title="Quitar este apodo">${esc(H.players.get(k).nick)} <span aria-hidden="true">✕</span></button>`).join("");
     if (!full && document.getElementById("lobbyp")) {
       document.getElementById("lobbyp").innerHTML = names || '<span class="muted">Esperando a que entre el alumnado…</span>';
       document.getElementById("cnt").textContent = `${on.length} ${on.length === 1 ? "jugador" : "jugadores"} en la sala`;
@@ -354,9 +367,11 @@ function paintHost(full) {
           <span class="label">y escribe el PIN</span><div class="pin">${H.pin.slice(0,3)} ${H.pin.slice(3)}</div>
           <span class="note">O escanea el código QR: el PIN ya va incluido.</span></div></div>
       <p class="muted" id="cnt">${on.length} ${on.length === 1 ? "jugador" : "jugadores"} en la sala</p>
+      <p class="note">Pulsa un apodo para quitarlo si es inapropiado o parece un nombre real. Al empezar la partida ya no puede entrar nadie nuevo.</p>
       <div class="chips" id="lobbyp">${names || '<span class="muted">Esperando a que entre el alumnado…</span>'}</div>
       <div class="row" style="justify-content:flex-end"><button class="btn" id="next" ${on.length ? "" : "disabled"}>Empezar</button></div>
     </section>`;
+    document.getElementById("lobbyp").onclick = e => { const b = e.target.closest(".chip[data-id]"); if (b) kick(b.dataset.id); };
     try { new QRCode(document.getElementById("qr"), { text: join, width: 190, height: 190, correctLevel: QRCode.CorrectLevel.M }); } catch { document.getElementById("qr").remove(); }
   } else if (H.ph === "question") {
     const q = Q[H.q], na = [...H.players.values()].filter(p => H.q in p.ans).length;
@@ -435,6 +450,8 @@ function joinGame(pin) {
 function hello() { try { J.conn.send({ t: "hello", id: clientId(), nick: J.nick }); } catch {} }
 function onState(s) {
   if (typeof s.ph !== "string") return;
+  if (s.ph === "closed") { const p0 = J.peer; try { p0.destroy(); } catch {} J = null; clearTimers(); return home("La partida ya ha empezado y no admite jugadores nuevos."); }
+  if (s.ph === "kicked") { store.del("qlp-nick-" + J.pin); J.nick = ""; J.st = { ph: "lobby" }; J.kickMsg = s.why || "Ese apodo se ha retirado. Elige otro inventado, sin tu nombre real."; const f = document.getElementById("nickf"); if (f) f.remove(); return paintPlayer(true); }
   if (!J.nick) { J.st = s; return paintPlayer(true); }
   if (s.ph === "question" && typeof s.q === "number" && !(s.q in J.deadline)) J.deadline[s.q] = Date.now() + Math.max(0, Math.min(T, +s.left || 0)) * 1000;
   if (s.ph === "question" && typeof s.sent === "number") J.sent[s.q] = s.sent;
@@ -455,10 +472,11 @@ function paintPlayer() {
   if (!J.nick) {
     if (document.getElementById("nickf")) return;
     app.innerHTML = `<section class="card stack pinbox" style="text-align:center">
-      <span class="label">PIN ${esc(J.pin)}</span><h2>Escribe tu apodo</h2>
-      <form id="nickf" class="stack" autocomplete="off"><input id="nick" maxlength="16" placeholder="Apodo" aria-label="Apodo" style="letter-spacing:0">
-      <button class="btn">¡Listo, a jugar!</button></form></section>`;
-    document.getElementById("nickf").onsubmit = e => { e.preventDefault(); const n = cleanNick(document.getElementById("nick").value); if (!n) return; J.nick = n; store.set("qlp-nick-" + J.pin, n); hello(); app.innerHTML = `<section class="card stack pinbox" style="text-align:center"><h2>Entrando…</h2></section>`; };
+      <span class="label">PIN ${esc(J.pin)}</span><h2>Escribe un apodo inventado</h2>
+      <p class="muted">No uses tu nombre ni apellidos, ni otros datos personales. El apodo se verá en la pantalla de clase.</p>
+      <form id="nickf" class="stack" autocomplete="off"><input id="nick" maxlength="16" placeholder="Apodo" aria-label="Apodo inventado" autocomplete="off" autocapitalize="off" spellcheck="false" style="letter-spacing:0">
+      <button class="btn">¡Listo, a jugar!</button></form><p class="note" id="nickmsg">${esc(J.kickMsg || "")}</p></section>`;
+    document.getElementById("nickf").onsubmit = e => { e.preventDefault(); const n = cleanNick(document.getElementById("nick").value); if (!n) return; const pr = nickProblem(n); if (pr) { document.getElementById("nickmsg").textContent = pr; return; } J.kickMsg = ""; J.nick = n; store.set("qlp-nick-" + J.pin, n); hello(); app.innerHTML = `<section class="card stack pinbox" style="text-align:center"><h2>Entrando…</h2></section>`; };
     document.getElementById("nick").focus(); return;
   }
   if (!J.st) return;

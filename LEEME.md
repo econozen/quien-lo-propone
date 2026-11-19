@@ -16,6 +16,14 @@ Por eso:
 - Si un alumno pierde la conexión, puede volver a entrar con el mismo PIN desde el mismo dispositivo y conserva sus puntos.
 - **Pausa por inactividad:** el plan gratuito de Supabase pausa el proyecto tras una semana sin uso. Antes de la clase entra en supabase.com → proyecto `quien-lo-propone` y, si aparece pausado, pulsa **Restore project** (tarda un par de minutos).
 
+## Privacidad y protección de datos
+
+- **Apodo inventado:** el alumnado entra con un apodo, nunca con su nombre real. Se bloquean correos, teléfonos y enlaces. En la sala de espera puedes **pulsar un apodo para quitarlo**. Cuando empieza la partida, ya no puede entrar nadie nuevo.
+- **Nada se guarda:** apodos, respuestas y puntos viven solo en la pestaña del profesor y se borran al cerrarla. El navegador del alumno guarda un identificador aleatorio en `sessionStorage`, que se borra al cerrar la pestaña. No hay cookies, analítica ni recursos de Google. Las librerías van alojadas en el propio repositorio.
+- **Política de seguridad (CSP):** la página solo puede conectar con el proyecto de Supabase.
+- **Aviso al alumnado:** `privacidad.html`, enlazado desde el juego.
+- **Para el centro:** el documento `PARA_EL_DPD.md` (no está en el repositorio, solo en tu ordenador) resume el tratamiento para que lo revise el Delegado de Protección de Datos.
+
 ## Publicarlo en GitHub Pages (una sola vez, unos 5 minutos)
 
 1. En github.com pulsa **New repository**. Ponle un nombre, por ejemplo `quien-lo-propone`, márcalo como **Public** y pulsa **Create repository**.
