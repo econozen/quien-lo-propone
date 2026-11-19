@@ -5,9 +5,88 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>¿Quién lo propone? En directo</title>
 <meta name="description" content="Juego en directo: ¿qué partido propone cada medida económica? Programas de PP, PSOE, VOX y Frente Amplio para el 29-N.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* Configuración de Supabase: pega aquí la URL del proyecto y la clave pública (anon / publishable). */
+const SUPA_URL = "https://iueabmzpvxrptcoqyirp.supabase.co";
+const SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml1ZWFibXpwdnhycHRjb3F5aXJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwODgyMDYsImV4cCI6MjExMDY2NDIwNn0.SDFekcPZclMXiYnG6CrHxCyeZTUfc3oT6iKzIDaMwpw";
+
+/* Pequeño adaptador con la misma forma que PeerJS, pero los mensajes viajan
+   por un canal de Supabase Realtime (broadcast + presence). Un canal por partida. */
+(() => {
+  if (!window.supabase || !/^https:\/\//.test(SUPA_URL) || SUPA_KEY.length < 20) return;
+  const client = window.supabase.createClient(SUPA_URL, SUPA_KEY, { realtime: { params: { eventsPerSecond: 20 } } });
+  const E = () => { const h = {}; return { on(e, f) { (h[e] = h[e] || []).push(f); }, emit(e, ...a) { (h[e] || []).forEach(f => { try { f(...a); } catch (err) { console.error(err); } }); } }; };
+  const rnd = () => Math.random().toString(36).slice(2, 12);
+  const chanName = id => "partida-" + String(id).replace(/[^a-z0-9-]/gi, "");
+
+  function Conn(peer, ch, remote, cid) {
+    const c = Object.assign(E(), { peer: remote, cid, open: false });
+    c.send = d => ch.send({ type: "broadcast", event: "m", payload: { t: "data", to: remote, from: peer.id, cid, d } });
+    c.close = () => { c.open = false; };
+    return c;
+  }
+
+  window.Peer = function (wanted) {
+    const self = Object.assign(E(), { id: wanted || "j-" + rnd(), open: false, chans: [], conns: {} });
+    const isHost = !!wanted;
+    function join(name, onReady) {
+      const ch = client.channel(name, { config: { broadcast: { self: false }, presence: { key: self.id } } });
+      self.chans.push(ch);
+      ch.on("broadcast", { event: "m" }, ({ payload: m }) => onMsg(ch, m));
+      ch.on("presence", { event: "leave" }, ({ key }) => {
+        Object.values(self.conns).forEach(c => { if (c.peer === key && c.open) { c.open = false; c.emit("close"); } });
+      });
+      ch.subscribe(status => {
+        if (status === "SUBSCRIBED") { ch.track({ at: Date.now() }).catch(() => {}); onReady(ch); }
+        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") self.emit("error", { type: "network" });
+      });
+      return ch;
+    }
+    function onMsg(ch, m) {
+      if (!m || m.to !== self.id) return;
+      if (m.t === "connect" && isHost) {
+        const c = Conn(self, ch, m.from, m.cid); self.conns[m.cid] = c; self.emit("connection", c);
+        ch.send({ type: "broadcast", event: "m", payload: { t: "accept", to: m.from, from: self.id, cid: m.cid } });
+        c.open = true; setTimeout(() => c.emit("open"), 0);
+      } else if (m.t === "accept") {
+        const c = self.conns[m.cid]; if (c && !c.open) { c.open = true; c.emit("open"); }
+      } else if (m.t === "data") {
+        const c = self.conns[m.cid]; if (c) c.emit("data", m.d);
+      }
+    }
+    if (isHost) {
+      join(chanName(wanted), ch => {
+        setTimeout(() => {
+          const others = Object.keys(ch.presenceState()).filter(k => k === self.id).length;
+          const dup = (ch.presenceState()[self.id] || []).length > 1;
+          if (dup && others) { self.emit("error", { type: "unavailable-id" }); return; }
+          self.open = true; self.emit("open", self.id);
+        }, 600);
+      });
+    } else {
+      setTimeout(() => { self.open = true; self.emit("open", self.id); }, 0);
+    }
+    self.connect = rid => {
+      const cid = rnd(); let c;
+      const ch = join(chanName(rid), ch2 => {
+        let tries = 0;
+        const ask = () => {
+          if (c.open || tries++ > 4) { if (!c.open) self.emit("error", { type: "peer-unavailable" }); return; }
+          ch2.send({ type: "broadcast", event: "m", payload: { t: "connect", to: rid, from: self.id, cid } });
+          setTimeout(ask, 1500);
+        };
+        ask();
+      });
+      c = Conn(self, ch, rid, cid); self.conns[cid] = c;
+      return c;
+    };
+    self.destroy = () => { self.chans.forEach(ch => { try { ch.untrack(); client.removeChannel(ch); } catch {} }); self.chans = []; self.open = false; };
+    self.reconnect = () => {};
+    return self;
+  };
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 /* Layout: one centred stage; the teacher's screen is projected, players see big answer tiles on their phones */
@@ -16,8 +95,8 @@
   --accent:#4b3fc4;--accent-ink:#ffffff;
   --o0:#4b3fc4;--o1:#0d7a83;--o2:#b9590f;--o3:#9b2c5a;
   --ok:#17784a;--okbg:#e2f3ea;--ko:#b3261e;--kobg:#fbe8e6;
-  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --display:"Space Grotesk","Inter",system-ui,sans-serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{

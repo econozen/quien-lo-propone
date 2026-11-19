@@ -9,11 +9,12 @@ Juego tipo concurso en directo con 30 citas literales de medidas económicas de 
 
 ## Cómo funciona por dentro
 
-El ordenador del profesor hace de servidor. Los móviles se conectan directamente a él (WebRTC, con la librería PeerJS). El servidor público de PeerJS solo sirve para que los dispositivos se encuentren. Las respuestas no pasan por ningún servidor ni se guarda nada.
+El ordenador del profesor dirige la partida. Los móviles y el ordenador se comunican a través de un canal en tiempo real de **Supabase** (proyecto gratuito `quien-lo-propone` de la cuenta econozen). Es una conexión web normal, así que funciona en cualquier navegador (Brave incluido) y en wifis restrictivas. No se guardan datos: los mensajes solo viajan durante la partida. La web no usa ningún servicio de Google.
 
 Por eso:
 - **No cierres ni recargues la pestaña del profesor** durante la partida: la partida terminaría.
 - Si un alumno pierde la conexión, puede volver a entrar con el mismo PIN desde el mismo dispositivo y conserva sus puntos.
+- **Pausa por inactividad:** el plan gratuito de Supabase pausa el proyecto tras una semana sin uso. Antes de la clase entra en supabase.com → proyecto `quien-lo-propone` y, si aparece pausado, pulsa **Restore project** (tarda un par de minutos).
 
 ## Publicarlo en GitHub Pages (una sola vez, unos 5 minutos)
 
@@ -28,18 +29,9 @@ Por eso:
 - **Alumnado:** escanea el QR que aparece en pantalla, o entra en la dirección y escribe el PIN.
 - Pulsa **Empezar** cuando estén todos. Cada pregunta se cierra sola a los 25 s o cuando ha respondido todo el mundo. Usa **Cerrar respuestas** para adelantarla.
 
-## Antes del primer día: prueba en la wifi del centro
+## Antes del primer día
 
-Algunas redes escolares bloquean las conexiones directas entre dispositivos. Haz esta prueba de 2 minutos con la wifi del aula:
-
-1. Crea una partida en el ordenador del profesor.
-2. Entra desde un móvil conectado a esa misma wifi.
-
-Si el móvil muestra *«La partida existe, pero no se ha podido conectar…»*, esa red bloquea la conexión directa. Entonces:
-
-- prueba con los **datos móviles** del teléfono, o
-- pide al servicio de informática que permita WebRTC, o
-- usa el plan B: importa el archivo `kahoot_29N_preguntas.csv` en Kahoot.
+Haz una prueba rápida: crea una partida en el ordenador del profesor y entra desde un móvil. Si el móvil dice «No hay ninguna partida con ese PIN» con el PIN correcto, comprueba que el proyecto de Supabase no está pausado.
 
 ## Cambiar las preguntas
 
