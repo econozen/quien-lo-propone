@@ -9,12 +9,12 @@ Juego tipo concurso en directo con 30 citas literales de medidas económicas de 
 
 ## Cómo funciona por dentro
 
-El ordenador del profesor dirige la partida. Los móviles y el ordenador se comunican a través de un canal en tiempo real de **Supabase** (proyecto gratuito `quien-lo-propone` de la cuenta econozen). Es una conexión web normal, así que funciona en cualquier navegador (Brave incluido) y en wifis restrictivas. No se guardan datos: los mensajes solo viajan durante la partida. La web no usa ningún servicio de Google.
+El ordenador del profesor dirige la partida. Los móviles y el ordenador se comunican a través de un canal en tiempo real de **Supabase** (proyecto gratuito `econozen-juegos` de la cuenta de Supabase (organización `econozen`, región UE Frankfurt)). Es una conexión web normal, así que funciona en cualquier navegador (Brave incluido) y en wifis restrictivas. No se guardan datos: los mensajes solo viajan durante la partida. La web no usa ningún servicio de Google.
 
 Por eso:
 - **No cierres ni recargues la pestaña del profesor** durante la partida: la partida terminaría.
 - Si un alumno pierde la conexión, puede volver a entrar con el mismo PIN desde el mismo dispositivo y conserva sus puntos.
-- **Pausa por inactividad:** el plan gratuito de Supabase pausa el proyecto tras una semana sin uso. Antes de la clase entra en supabase.com → proyecto `quien-lo-propone` y, si aparece pausado, pulsa **Restore project** (tarda un par de minutos).
+- **Pausa por inactividad:** el plan gratuito de Supabase pausa el proyecto tras una semana sin uso. Antes de la clase entra en supabase.com → proyecto `econozen-juegos` y, si aparece pausado, pulsa **Restore project** (tarda un par de minutos).
 
 ## Privacidad y protección de datos
 
