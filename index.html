@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>¿Quién lo propone? En directo</title>
 <meta name="description" content="Juego en directo: ¿qué partido propone cada medida económica? Programas de PP, PSOE, VOX y Frente Amplio para el 29-N.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://iueabmzpvxrptcoqyirp.supabase.co wss://iueabmzpvxrptcoqyirp.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://yqizbzblgbvgqnqbiepl.supabase.co wss://yqizbzblgbvgqnqbiepl.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <script src="supabase.min.js"></script>
 <script>
 /* Configuración de Supabase: pega aquí la URL del proyecto y la clave pública (anon / publishable). */
-const SUPA_URL = "https://iueabmzpvxrptcoqyirp.supabase.co";
-const SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml1ZWFibXpwdnhycHRjb3F5aXJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwODgyMDYsImV4cCI6MjExMDY2NDIwNn0.SDFekcPZclMXiYnG6CrHxCyeZTUfc3oT6iKzIDaMwpw";
+const SUPA_URL = "https://yqizbzblgbvgqnqbiepl.supabase.co";
+const SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxaXpiemJsZ2J2Z3FucWJpZXBsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc2OTUxMjIsImV4cCI6MjExMzI3MTEyMn0.BgBVx7S4O8iZdkGJHlTHAxm_mR5JlkmYiI9ACt5G7VM";
 
 /* Pequeño adaptador con la misma forma que PeerJS, pero los mensajes viajan
    por un canal de Supabase Realtime (broadcast + presence). Un canal por partida. */
